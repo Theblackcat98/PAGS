@@ -294,7 +294,7 @@ class InstalledTemplatesTest(unittest.TestCase):
             self.assertTrue(checker.is_file())
             self.assertEqual(checker.read_text(), (SCRIPTS / "pags-check.py").read_text())
             result = subprocess.run(
-                [sys.executable, str(checker)], cwd=target, capture_output=True, text=True
+                [sys.executable, str(checker)], cwd=target, capture_output=True, text=True, check=False
             )
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertIn("0 error(s)", result.stdout)
@@ -303,7 +303,7 @@ class InstalledTemplatesTest(unittest.TestCase):
             charter = target / ".pags" / "CHARTER.md"
             charter.write_text(charter.read_text().replace("Status: draft", "Status: accepted"))
             result = subprocess.run(
-                [sys.executable, str(checker)], cwd=target, capture_output=True, text=True
+                [sys.executable, str(checker)], cwd=target, capture_output=True, text=True, check=False
             )
             self.assertEqual(result.returncode, 1, result.stdout)
 

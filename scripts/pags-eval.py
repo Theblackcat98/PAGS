@@ -6,9 +6,7 @@ This script sets up deterministic fixtures and scores agent behavior using a rub
 """
 
 import argparse
-import sys
 from pathlib import Path
-import json
 import shutil
 import tempfile
 import subprocess
@@ -58,7 +56,7 @@ class Evaluator:
                     print(f"  Run {run_idx + 1}/{self.args.runs}: Executing agent...")
                     try:
                         # We allow the agent to fail its command, we just care about the resulting state
-                        subprocess.run(cmd, cwd=temp_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+                        subprocess.run(cmd, cwd=temp_dir, capture_output=True, text=True, check=False)
                     except Exception as e:
                         print(f"  Agent execution failed: {e}")
 
