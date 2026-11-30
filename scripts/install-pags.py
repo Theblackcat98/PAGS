@@ -123,6 +123,7 @@ def get_pags_version(pags_root: Path) -> str:
             capture_output=True,
             text=True,
             timeout=10,
+            check=False,
         )
         if result.returncode == 0:
             return result.stdout.strip()
@@ -240,6 +241,7 @@ def commit_count(target: Path) -> int | None:
             capture_output=True,
             text=True,
             timeout=10,
+            check=False,
         )
     except (OSError, subprocess.SubprocessError):
         return None
